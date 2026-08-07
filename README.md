@@ -1,4 +1,5 @@
 # GradToken: Transformer Interpretation and Visualization
+**Note: this compact version is uploaded by AI base on my original version, since I am too busy recently with other projects. Please let me if you have any questions. 
 
 A compact, research-oriented implementation of **GradToken**, a class-aware method for explaining Vision Transformer (ViT) predictions.
 
