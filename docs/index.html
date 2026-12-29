@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradToken | PyTorch code for visual explanation of Vision Transformers</title>
+<meta name="description" content="Run GradToken on your own image. Generate class-specific heatmaps for a Vision Transformer with PyTorch, compare target classes, and read the Neural Networks paper.">
+<style>
+body{max-width:780px;margin:6vh auto;padding:0 6vw 4rem;color:#172c42;font:17px/1.6 system-ui,sans-serif}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.035em}
+h2{margin:2rem 0 .5rem}a{color:#00675f;text-underline-offset:4px}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a:first-child{background:#005d55;color:white;padding:10px 18px;border-radius:7px;text-decoration:none}
+pre{background:#edf4f5;padding:16px;overflow:auto;font-size:14px}
+small{color:#00675f;letter-spacing:.1em;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<small>NEURAL NETWORKS · 181 · 106837 · 2025</small>
+<h1>GradToken: Decoupling tokens with class-aware gradient for visual explanation of Transformer network</h1>
+<p>Lin Cheng, Yanjie Liang, Yang Lu, and Yiu-ming Cheung</p>
+<nav><a href="https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization">GradToken code on GitHub ↗</a><a href="https://doi.org/10.1016/j.neunet.2024.106837">Read the paper</a><a href="https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization#citation">BibTeX</a></nav>
+<h2>What changes when you change the class?</h2>
+<p>For an image containing a cat and a dog, a classifier makes one top prediction. GradToken lets you ask a second question: which regions support the other class? It uses the gradient of the chosen class score to trace evidence back to image patches.</p>
+<h2>Try it on your own image</h2>
+<p>Use a Python 3.10 or 3.11 environment with Git installed. Replace photo.jpg with your image path. The first run downloads pretrained ViT-B/16 weights.</p>
+<pre><code>git clone https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization.git
+cd GradToken-Transformer-interpretation-and-visualization
+python -m pip install -r requirements.txt
+python demo.py --image "photo.jpg"</code></pre>
+<p>Open <code>gradtoken_result.png</code> to see the cropped image, the heatmap for the top prediction, and their overlay.</p>
+<h2>Compare two ImageNet classes</h2>
+<p>For the same photo, request a bull mastiff (243) and a tabby cat (281). Each map is normalized separately. Compare the highlighted locations, not the brightness across maps.</p>
+<pre><code>python demo.py --image "photo.jpg" --class-index 243 --output dog.png
+python demo.py --image "photo.jpg" --class-index 281 --output cat.png</code></pre>
+<p>This compact PyTorch implementation covers single-image visualization, not the full experimental benchmarks. See the <a href="https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization#python-api">Python API</a> for programmatic use.</p>
+</main>
+</body>
+</html>
