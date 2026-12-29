@@ -2,7 +2,7 @@
 
 Lin Cheng, Yanjie Liang, Yang Lu, and Yiu-ming Cheung · *Neural Networks*, 181 (2025), 106837
 
-[Paper](https://doi.org/10.1016/j.neunet.2024.106837) · [Installation](#installation) · [Run the demo](#quick-start-generate-a-visualization) · [Python API](#python-api) · [Citation](#citation)
+[Project page](https://c77lin.github.io/GradToken-Transformer-interpretation-and-visualization/) · [Paper](https://doi.org/10.1016/j.neunet.2024.106837) · [Installation](#installation) · [Run the demo](#quick-start-generate-a-visualization) · [Python API](#python-api) · [Citation](#citation)
 
 **GradToken** explains which image regions contribute to a Vision Transformer (ViT) prediction. This compact PyTorch implementation generates a heatmap for the model’s top prediction or an ImageNet class you choose.
 
