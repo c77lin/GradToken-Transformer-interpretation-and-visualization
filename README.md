@@ -8,7 +8,7 @@ Lin Cheng, Yanjie Liang, Yang Lu, and Yiu-ming Cheung · *Neural Networks*, 181 
 
 For example, if a photo contains both a cat and a dog, run the demo twice with different target classes to see how the highlighted regions change. Each map is normalized separately, so compare *where* the model looks, not its confidence across classes.
 
-This version covers single-image visualization with ViT-B/16, not the full paper benchmarks. It was adapted from the original code with AI assistance. Please [open an issue](https://github.com/c77lin/Transformer-interpretation-and-visualization/issues) if you have questions or find a discrepancy.
+This version covers single-image visualization with ViT-B/16, not the full paper benchmarks. It was adapted from the original code with AI assistance. Please [open an issue](https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization/issues) if you have questions or find a discrepancy.
 
 ## Features
 
@@ -33,8 +33,8 @@ This version covers single-image visualization with ViT-B/16, not the full paper
 Python 3.10 or 3.11 is recommended.
 
 ```bash
-git clone https://github.com/c77lin/Transformer-interpretation-and-visualization.git
-cd Transformer-interpretation-and-visualization
+git clone https://github.com/c77lin/GradToken-Transformer-interpretation-and-visualization.git
+cd GradToken-Transformer-interpretation-and-visualization
 
 python -m venv .venv
 ```
