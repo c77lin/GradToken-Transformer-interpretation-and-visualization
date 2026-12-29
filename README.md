@@ -1,11 +1,14 @@
-# GradToken: Transformer Interpretation and Visualization
-**Note: this compact version is uploaded by AI base on my original version, since I am too busy recently with other projects. Please let me if you have any questions. 
+# GradToken: Decoupling tokens with class-aware gradient for visual explanation of Transformer network
 
-A compact, research-oriented implementation of **GradToken**, a class-aware method for explaining Vision Transformer (ViT) predictions.
+Lin Cheng, Yanjie Liang, Yang Lu, and Yiu-ming Cheung · *Neural Networks*, 181 (2025), 106837
 
-GradToken uses the gradient of a target class with respect to the final-layer class-token query, then compares that class-aware gradient with the spatial key tokens. The resulting relevance scores are propagated through lower-layer attention to produce a class-selective heatmap.
+[Paper](https://doi.org/10.1016/j.neunet.2024.106837) · [Installation](#installation) · [Run the demo](#quick-start-generate-a-visualization) · [Python API](#python-api) · [Citation](#citation)
 
-This repository is an **unofficial minimal implementation** intended for learning, inspection, and single-image visualization. It includes a self-contained ViT-B/16 implementation, a reusable GradToken explainer, a command-line demo, and CPU-friendly smoke tests.
+**GradToken** explains which image regions contribute to a Vision Transformer (ViT) prediction. This compact PyTorch implementation generates a heatmap for the model’s top prediction or an ImageNet class you choose.
+
+For example, if a photo contains both a cat and a dog, run the demo twice with different target classes to see how the highlighted regions change. Each map is normalized separately, so compare *where* the model looks, not its confidence across classes.
+
+This version covers single-image visualization with ViT-B/16, not the full paper benchmarks. It was adapted from the original code with AI assistance. Please [open an issue](https://github.com/c77lin/Transformer-interpretation-and-visualization/issues) if you have questions or find a discrepancy.
 
 ## Features
 
@@ -56,25 +59,19 @@ For GPU acceleration, install the PyTorch build that matches your CUDA version b
 
 ## Quick start: generate a visualization
 
-Run GradToken on an image and explain a specific ImageNet class:
+Replace `photo.jpg` with the path to your image. After installation, run this command from the repository directory:
 
 ```bash
-python demo.py \
-  --image path/to/image.jpg \
-  --class-index 243 \
-  --output outputs/gradtoken.png
+python demo.py --image "photo.jpg"
 ```
 
-The output figure contains:
+Open `gradtoken_result.png` in the current directory. It shows the preprocessed image, the heatmap for the top prediction, and the heatmap overlaid on the image.
 
-1. the preprocessed input image;
-2. the GradToken relevance heatmap;
-3. the heatmap overlaid on the image.
-
-`--class-index` is a zero-based ImageNet class index. If it is omitted, the script explains the model's top-1 prediction:
+To explain a specific class, pass its zero-based ImageNet index. Use a different output filename for each class to keep both figures:
 
 ```bash
-python demo.py --image path/to/image.jpg
+python demo.py --image "photo.jpg" --class-index 243 --output outputs/class-243.png
+python demo.py --image "photo.jpg" --class-index 281 --output outputs/class-281.png
 ```
 
 Select a device explicitly when needed:
@@ -181,7 +178,7 @@ The smoke tests use a small randomly initialized ViT and do not download pretrai
 python -m pytest -q
 ```
 
-They verify output shapes, finite values, normalization to `[0, 1]`, class selectivity, and consistency between the standalone and baseline-adapter implementations.
+Both tests check map shape, finite values, and the `[0, 1]` range. The standalone test also checks that changing the target class changes the map.
 
 ## Scope and limitations
 
@@ -202,7 +199,8 @@ If you use this implementation, please cite both GradToken and the Transformer e
   journal = {Neural Networks},
   volume  = {181},
   pages   = {106837},
-  year    = {2025}
+  year    = {2025},
+  doi     = {10.1016/j.neunet.2024.106837}
 }
 
 @inproceedings{chefer2021transformer,
